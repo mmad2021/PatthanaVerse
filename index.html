@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="my">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pattana: 24 Conditions Universe with Scenarios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div id="vithi-banner" class="vithi-status">စိတ္တဝီထိ: <span id="vithi-step-name">...</span></div>
+
+    <div id="scenario-msg" class="scenario-label text-yellow-400"></div>
+
+    <div class="ui-layer">
+      <div>
+        <h1 class="text-3xl font-light tracking-tighter text-yellow-500">
+          ပဋ္ဌာန်း <span class="font-bold mode-text text-white">စကြာဝဠာ</span>
+        </h1>
+        <p class="text-blue-400 text-sm opacity-80 mt-1 mode-subtext">
+          ခန္ဓာကိုယ်အစိတ်အပိုင်းများသည် အကြောင်းတရားကြောင့်သာ အလုပ်လုပ်ကြသည်
+        </p>
+      </div>
+
+      <div class="legend-box">
+        <div class="text-[9px] uppercase tracking-widest text-slate-500 mb-3 font-bold">
+          အညွှန်း (Legend)
+        </div>
+        <div class="legend-item"><div class="dot bg-amber-700"></div> <span>မူလအကြောင်းတရား ၂၄ ပါး</span></div>
+        <div id="legend-active" class="legend-item opacity-40 transition-opacity duration-500">
+          <div class="dot bg-yellow-400 dot-glow" style="color: #facc15" id="legend-active-dot"></div>
+          <span id="legend-active-text" class="font-bold">သက်ရောက်မှုရှိသော ပစ္စည်း</span>
+        </div>
+        <hr class="my-2 border-white/10" />
+        <div class="legend-item">
+          <div class="dot bg-red-600 dot-glow" style="color: #dc2626"></div>
+          <span>ပြင်ပအာရုံ (Object)</span>
+        </div>
+        <div class="legend-item"><div class="dot bg-blue-600"></div> <span>အာရုံခံ အစိတ်အပိုင်း (Sensors)</span></div>
+        <div class="legend-item"><div class="dot bg-purple-600"></div> <span>စိတ္တဝီထိဖြစ်စဉ် (Mental Process)</span></div>
+        <div class="legend-item"><div class="dot bg-emerald-500"></div> <span>ဓမ္မနိယာမ (Universal Laws)</span></div>
+      </div>
+
+      <div id="info-panel" class="interactive">
+        <div class="flex justify-between items-start mb-2">
+          <h2 id="p-title" class="text-2xl font-bold text-yellow-600"></h2>
+          <button id="info-close" class="text-slate-500 hover:text-red-500 p-1" type="button">✕</button>
+        </div>
+        <p id="p-pali" class="text-sm italic text-yellow-700 mb-2 font-semibold"></p>
+        <div id="p-body" class="text-sm text-slate-300 leading-relaxed mb-4 light-mode:text-slate-700"></div>
+
+        <button
+          id="ai-deep-dive"
+          class="btn w-full mb-4 flex items-center justify-center hidden text-xs font-bold uppercase tracking-wider"
+          type="button"
+        >
+          ✨ Gemini AI အနက်ဖွင့်ချက်
+        </button>
+        <div
+          id="ai-response"
+          class="text-[12px] text-blue-200 bg-blue-900/20 p-3 rounded-lg border border-blue-500/30 hidden leading-normal max-h-48 overflow-y-auto"
+        ></div>
+      </div>
+
+      <div class="controls interactive flex flex-col gap-4 absolute bottom-8 left-8">
+        <div class="flex flex-col gap-2">
+          <div class="text-[9px] uppercase tracking-widest text-slate-500 font-bold ml-1">
+            အာရုံခံစားမှု (Sensory)
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button id="btn-eye" class="btn tooltip" type="button" data-tip="မျက်စိ">👁️</button>
+            <button id="btn-ear" class="btn tooltip" type="button" data-tip="နား">👂</button>
+            <button id="btn-nose" class="btn tooltip" type="button" data-tip="နှာခေါင်း">👃</button>
+            <button id="btn-tongue" class="btn tooltip" type="button" data-tip="လျှာ">👅</button>
+            <button id="btn-body" class="btn tooltip" type="button" data-tip="ကိုယ်">✋</button>
+            <button id="btn-mind" class="btn tooltip" type="button" data-tip="စိတ်">🧠</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <div class="text-[9px] uppercase tracking-widest text-slate-500 font-bold ml-1">
+            စိတ်လှုပ်ရှားမှု (Scenarios)
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-anger" class="btn text-red-500 border-red-500/40 text-[10px] font-bold" type="button">
+              😡 ဒေါသဖြစ်ခြင်း
+            </button>
+            <button id="btn-metta" class="btn text-pink-400 border-pink-400/40 text-[10px] font-bold" type="button">
+              🌸 မေတ္တာပွားခြင်း
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <div class="text-[9px] uppercase tracking-widest text-slate-500 font-bold ml-1">
+            သဘာဝနိယာမ (Laws)
+          </div>
+          <button id="btn-universal" class="btn w-full gap-2 text-emerald-400 border-emerald-500/40" type="button">
+            UNIVERSAL LAWS
+          </button>
+        </div>
+
+        <button id="btn-reset" class="btn w-full gap-2 text-[11px] font-bold border-slate-700 text-slate-400" type="button">
+          RESET
+        </button>
+      </div>
+
+      <div class="interactive flex flex-col gap-2 absolute bottom-8 right-8">
+        <button id="btn-theme" class="btn tooltip" type="button" data-tip="Light/Dark Mode">🌓</button>
+        <button id="btn-rotate" class="btn active tooltip" type="button" data-tip="Auto Rotation">🔄</button>
+      </div>
+    </div>
+  </body>
+</html>
